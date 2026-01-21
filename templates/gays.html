@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>💖 Yassify Me Signup 💖</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #ffb3ec, #c77dff, #7b2ff7);
+      font-family: 'Montserrat', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+      color: #333;
+    }
+
+    .container {
+      max-width: 560px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.97);
+      padding: 35px;
+      border-radius: 22px;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      text-align: center;
+      font-size: 2.6em;
+      color: #a100ff;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 1em;
+      color: #666;
+      margin-bottom: 30px;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: 600;
+      font-size: 0.9em;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      margin-top: 6px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 2px solid #eee;
+      font-size: 0.95em;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #b24cff;
+      box-shadow: 0 0 0 3px rgba(178,76,255,0.2);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .checkbox-group {
+      margin-top: 20px;
+      font-size: 0.9em;
+    }
+
+    .checkbox-group label {
+      font-weight: 400;
+      margin-top: 8px;
+    }
+
+    .checkbox-group input {
+      accent-color: #b24cff;
+      margin-right: 6px;
+    }
+
+    button {
+      margin-top: 30px;
+      width: 100%;
+      padding: 15px;
+      font-size: 1.15em;
+      font-weight: 600;
+      border: none;
+      border-radius: 40px;
+      background: linear-gradient(135deg, #ff4ecd, #7b2ff7);
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(123,47,247,0.45);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    button:hover {
+      transform: translateY(-3px) scale(1.01);
+      box-shadow: 0 14px 35px rgba(123,47,247,0.55);
+    }
+
+    .footer {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 0.75em;
+      color: #888;
+    }
+
+    .sparkle {
+      text-align: center;
+      font-size: 1.2em;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="sparkle">✨💄👠✨</div>
+    <h1>Yassify Me, Queen</h1>
+    <div class="subtitle">
+      Ready to be styled, slayed, and absolutely serve?<br>
+      Sign up below — confidence required 💖
+    </div>
+
+    <form action="/gays/submit" method="post">
+
+      <label for="name">Your Name (stage name NOT optional 👀)</label>
+      <input type="text" id="name" name="name" required>
+
+      <label for="stagename">Stage Name</label>
+      <input type="text" id="stagename" name="stagename" required>
+
+      <label for="vibe">Your Glam Vibe</label>
+      <select id="vibe" name="vibe" required>
+        <option value="">Select your essence ✨</option>
+        <option>Soft glam princess 💕</option>
+        <option>Full drag drama 👑</option>
+        <option>High-fashion model energy 🖤</option>
+        <option>Campy chaos icon 💥</option>
+        <option>Surprise me, I trust the dolls 💄</option>
+      </select>
+
+      <label for="comfort">Anything off-limits or preferences?</label>
+      <textarea id="comfort" name="comfort" placeholder="Heels height, makeup level, skirts vs dresses, etc."></textarea>
+
+      <div class="checkbox-group">
+        <label>
+          <input type="checkbox" required>
+          I am voluntarily participating
+        </label>
+        <label>
+          <input type="checkbox" id="photograph" name="photograph">
+          I consent to being photographed
+        </label>
+        <label>
+          <input type="checkbox" required>
+          I understand this is for fun, expression, and fabulousness 💅
+        </label>
+      </div>
+
+      <button type="submit">✨ Sign Me Up & Slay ✨</button>
+    </form>
+
+    <div class="footer">
+      Consent is sexy. Confidence is couture.
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>✨ Glam Volunteer Selection ✨</title>
+
+  <!-- Glam font -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb, #a18cd1);
+      background-size: 400% 400%;
+      animation: gradientShift 12s ease infinite;
+      font-family: 'Montserrat', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .container {
+      max-width: 520px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 30px;
+      border-radius: 18px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      text-align: center;
+      font-size: 2.2em;
+      margin-bottom: 10px;
+      color: #5a2d82;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 0.95em;
+      color: #666;
+      margin-bottom: 25px;
+    }
+
+    .volunteer-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 18px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #fdfbfb, #ebedee);
+      margin-bottom: 12px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: 2px solid transparent;
+    }
+
+    .volunteer-card:hover {
+      transform: scale(1.02);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+    }
+
+    .volunteer-card input {
+      transform: scale(1.2);
+      accent-color: #b24cff;
+    }
+
+    .name {
+      font-weight: 600;
+      font-size: 1.05em;
+      color: #333;
+    }
+
+    .tagline {
+      font-size: 0.85em;
+      color: #777;
+    }
+
+    .volunteer-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .consent {
+      margin-top: 20px;
+      font-size: 0.85em;
+      color: #555;
+    }
+
+    button {
+      margin-top: 25px;
+      width: 100%;
+      padding: 14px;
+      font-size: 1.1em;
+      font-weight: 600;
+      border: none;
+      border-radius: 30px;
+      background: linear-gradient(135deg, #ff4ecd, #7b2ff7);
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(123,47,247,0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(123,47,247,0.5);
+    }
+
+    .footer-note {
+      margin-top: 15px;
+      text-align: center;
+      font-size: 0.75em;
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>✨ Choose Your Glam Star ✨</h1>
+    <div class="subtitle">
+      All participants are **volunteers** and ready to be styled for a fabulous event.
+    </div>
+
+    <form action="#" method="post">
+
+      <label class="volunteer-card">
+        <div class="volunteer-info">
+          <span class="name">Alex</span>
+          <span class="tagline">High heels energy 💄</span>
+        </div>
+        <input type="radio" name="volunteer" value="alex" required>
+      </label>
+
+      <label class="volunteer-card">
+        <div class="volunteer-info">
+          <span class="name">Jordan</span>
+          <span class="tagline">Runway walk potential 👠</span>
+        </div>
+        <input type="radio" name="volunteer" value="jordan">
+      </label>
+
+      <label class="volunteer-card">
+        <div class="volunteer-info">
+          <span class="name">Mike</span>
+          <span class="tagline">Makeover magic ✨</span>
+        </div>
+        <input type="radio" name="volunteer" value="mike">
+      </label>
+
+      <label class="volunteer-card">
+        <div class="volunteer-info">
+          <span class="name">Sam</span>
+          <span class="tagline">Drama & sparkle 💎</span>
+        </div>
+        <input type="radio" name="volunteer" value="sam">
+      </label>
+
+      <div class="consent">
+        <label>
+          <input type="checkbox" required>
+          I confirm I am 18+ and understand this is a fun, consensual glam activity.
+        </label>
+      </div>
+
+      <button type="submit">💖 Submit My Choice 💖</button>
+    </form>
+
+    <div class="footer-note">
+      Confidence. Consent. Couture.
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>✨ Welcome to the Yassiverse ✨</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ff4ecd, #c77dff, #7b2ff7);
+      background-size: 300% 300%;
+      animation: gradientMove 10s ease infinite;
+      font-family: 'Montserrat', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-align: center;
+      padding: 30px;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(12px);
+      padding: 40px 35px;
+      border-radius: 25px;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.6em;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 1em;
+      opacity: 0.95;
+      margin-bottom: 35px;
+    }
+
+    .choices {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .choice {
+      text-decoration: none;
+      padding: 18px;
+      border-radius: 40px;
+      font-size: 1.2em;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .choice.guys {
+      background: linear-gradient(135deg, #a18cd1, #fbc2eb);
+    }
+
+    .choice:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 14px 35px rgba(0,0,0,0.35);
+    }
+
+    .footer {
+      margin-top: 25px;
+      font-size: 0.75em;
+      opacity: 0.85;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>✨ Welcome, Gorgeous ✨</h1>
+    <div class="subtitle">
+      Choose your path. Choose your fantasy.<br>
+      Consent, confidence, and chaos await 💄
+    </div>
+
+    <div class="choices">
+      <!-- Link this to the girls selection page -->
+      <a href="gals" class="choice">
+        💖 I’m Here to Make the Glam Star 💖
+      </a>
+
+      <!-- Link this to the  volunteer signup page -->
+      <a href="gays" class="choice guys">
+        👠 Yassify Me, I’m Volunteering 👠
+      </a>
+    </div>
+
+    <div class="footer">
+      Enter the Yassiverse responsibly. All vibes welcome.
+    </div>
+  </div>
+
+</body>
+</html>

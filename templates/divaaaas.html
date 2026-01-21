@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>👑 Rank Your Glam Picks 👑</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ff4ecd, #c77dff, #7b2ff7);
+      background-size: 300% 300%;
+      animation: bgMove 10s ease infinite;
+      font-family: 'Montserrat', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+    }
+
+    @keyframes bgMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .container {
+      background: #fff;
+      max-width: 600px;
+      width: 100%;
+      padding: 35px;
+      border-radius: 24px;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      text-align: center;
+      font-size: 2.3em;
+      color: #7b2ff7;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 0.95em;
+      color: #666;
+      margin-bottom: 25px;
+    }
+
+    h2 {
+      font-size: 1.1em;
+      color: #444;
+      margin: 20px 0 10px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      min-height: 60px;
+    }
+
+    li {
+      background: linear-gradient(135deg, #fdfbfb, #ebedee);
+      padding: 14px 18px;
+      margin-bottom: 10px;
+      border-radius: 14px;
+      font-weight: 600;
+      cursor: grab;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    }
+
+    li.dragging {
+      opacity: 0.5;
+    }
+
+    .hint {
+      font-size: 0.8em;
+      color: #888;
+    }
+
+    button {
+      margin-top: 30px;
+      width: 100%;
+      padding: 15px;
+      font-size: 1.15em;
+      font-weight: 600;
+      border: none;
+      border-radius: 40px;
+      background: linear-gradient(135deg, #ff4ecd, #7b2ff7);
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(123,47,247,0.45);
+    }
+
+    .footer {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 0.75em;
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>👑 Choose Your Glam Picks 👑</h1>
+  <div class="subtitle">
+    Rank your faves OR leave them unranked.<br>
+    Drag between sections to decide the vibe 💅
+  </div>
+
+  <form action="thank-you.html" method="post" onsubmit="saveResults()">
+
+    <h2>✨ Ranked Preferences (Top = Highest)</h2>
+    <ul id="ranked" class="dropzone">
+      <li draggable="true" data-name="Alex">Alex <span class="hint">drag</span></li>
+      <li draggable="true" data-name="Jordan">Jordan <span class="hint">drag</span></li>
+    </ul>
+
+    <h2>💖 No Preference / Any Order Is Fine</h2>
+    <ul id="unranked" class="dropzone">
+      <li draggable="true" data-name="Mike">Mike <span class="hint">drag</span></li>
+      <li draggable="true" data-name="Sam">Sam <span class="hint">drag</span></li>
+    </ul>
+
+    <input type="hidden" name="ranked_preferences" id="ranked_preferences">
+    <input type="hidden" name="unranked_preferences" id="unranked_preferences">
+
+    <button type="submit">✨ Submit My Choices ✨</button>
+  </form>
+
+  <div class="footer">
+    No pressure. Just vibes.
+  </div>
+</div>
+
+<script>
+  let draggedItem = null;
+
+  document.querySelectorAll("li").forEach(item => {
+    item.addEventListener("dragstart", () => {
+      draggedItem = item;
+      item.classList.add("dragging");
+    });
+
+    item.addEventListener("dragend", () => {
+      draggedItem = null;
+      item.classList.remove("dragging");
+    });
+  });
+
+  document.querySelectorAll(".dropzone").forEach(zone => {
+    zone.addEventListener("dragover", e => {
+      e.preventDefault();
+      const afterElement = getAfterElement(zone, e.clientY);
+      if (afterElement == null) {
+        zone.appendChild(draggedItem);
+      } else {
+        zone.insertBefore(draggedItem, afterElement);
+      }
+    });
+  });
+
+  function getAfterElement(container, y) {
+    const items = [...container.querySelectorAll("li:not(.dragging)")];
+    return items.reduce((closest, child) => {
+      const box = child.getBoundingClientRect();
+      const offset = y - box.top - box.height / 2;
+      if (offset < 0 && offset > closest.offset) {
+        return { offset, element: child };
+      } else {
+        return closest;
+      }
+    }, { offset: Number.NEGATIVE_INFINITY }).element;
+  }
+
+  function saveResults() {
+    document.getElementById("ranked_preferences").value =
+      [...document.querySelectorAll("#ranked li")]
+        .map(li => li.dataset.name)
+        .join(", ");
+
+    document.getElementById("unranked_preferences").value =
+      [...document.querySelectorAll("#unranked li")]
+        .map(li => li.dataset.name)
+        .join(", ");
+  }
+</script>
+
+</body>
+</html>

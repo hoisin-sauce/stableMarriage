@@ -117,18 +117,17 @@
     Drag between sections to decide the vibe 💅
   </div>
 
-  <form action="thank-you.html" method="post" onsubmit="saveResults()">
+  <form action="/{{gender}}/{{whoami}}/submitChoices" method="post" onsubmit="saveResults()">
 
     <h2>✨ Ranked Preferences (Top = Highest)</h2>
     <ul id="ranked" class="dropzone">
-      <li draggable="true" data-name="Alex">Alex <span class="hint">drag</span></li>
-      <li draggable="true" data-name="Jordan">Jordan <span class="hint">drag</span></li>
     </ul>
 
     <h2>💖 No Preference / Any Order Is Fine</h2>
     <ul id="unranked" class="dropzone">
-      <li draggable="true" data-name="Mike">Mike <span class="hint">drag</span></li>
-      <li draggable="true" data-name="Sam">Sam <span class="hint">drag</span></li>
+        {% for name in names %}
+        <li draggable="true" data-name="{{name}}">{{name}} ({{aliases[name]}}) <span class="hint">drag</span></li>
+        {% endfor %}
     </ul>
 
     <input type="hidden" name="ranked_preferences" id="ranked_preferences">
@@ -186,12 +185,12 @@
     document.getElementById("ranked_preferences").value =
       [...document.querySelectorAll("#ranked li")]
         .map(li => li.dataset.name)
-        .join(", ");
+        .join("```");
 
     document.getElementById("unranked_preferences").value =
       [...document.querySelectorAll("#unranked li")]
         .map(li => li.dataset.name)
-        .join(", ");
+        .join("```");
   }
 </script>
 

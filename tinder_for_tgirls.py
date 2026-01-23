@@ -5,6 +5,10 @@ class Person:
         self.preferences = list()
         self.name = name
 
+    def set_preferences(self, preferences):
+        # lower index is better
+        self.preferences = preferences
+
 
 class Femboy(Person):
     femboys = list()
@@ -93,3 +97,16 @@ def generate_pairings(gals: list[GlamGal], gays: list[Femboy]):
         teapot.append(gurl.spill_the_tea())
 
     return teapot
+
+def match_preference_names_with_objects_snake_case_demo(femboys: list[Femboy], glams: list[GlamGal]):
+    # this will be an o of n squared (or quad whatever if you really think about it
+    # ) algorithm to replace three miliseconds of laziness
+    for femboy in femboys:
+        for glam in glams:
+            femboy.preferences[femboy.preferences.index(glam.name)] = glam
+
+    for gal in glams:
+        for femboy in femboys:
+            gal.preferences[gal.preferences.index(femboy.name)] = femboy
+
+    # unfuckereid wooooo

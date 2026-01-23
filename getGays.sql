@@ -1,0 +1,1 @@
+SELECT name, alias, id FROM Queen

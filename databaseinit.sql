@@ -23,5 +23,6 @@ CREATE TABLE Rank (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     queenID INT,
     divaID INT,
+    rank INT,
     fromDiva INT -- 0 for false and 1 for true and why not a cheeky 2 for it being final
 );

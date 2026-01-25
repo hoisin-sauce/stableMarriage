@@ -37,7 +37,45 @@
       max-width: 500px;
       width: 100%;
       box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+      position: relative;
     }
+
+    /* Partner Button - fixed top right */
+.partner-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #ffea70, #ff6fd8);
+  color: #7a0046;
+  font-weight: 600;
+  border-radius: 35px;
+  text-decoration: none;
+  font-size: 0.95em;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+  transition: transform 0.2s, box-shadow 0.2s;
+  z-index: 999; /* always on top */
+}
+
+.rank{
+    right: auto;
+    left: 20px;
+}
+
+.partner-btn:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 10px 28px rgba(0,0,0,0.35);
+}
+
+/* Responsive: move button to top of content on mobile */
+@media (max-width: 600px) {
+  .partner-btn {
+    position: static;
+    display: inline-block;
+    margin-bottom: 25px;
+  }
+}
+
 
     h1 {
       font-family: 'Playfair Display', serif;
@@ -83,11 +121,24 @@
       font-size: 0.75em;
       opacity: 0.85;
     }
+
+    /* Responsive for mobile: move partner-btn to top of container */
+    @media (max-width: 600px) {
+      .partner-btn {
+        position: static;
+        display: inline-block;
+        margin-bottom: 25px;
+      }
+    }
   </style>
 </head>
 <body>
 
+    <a href="/partner-info" class="partner-btn">Find Your Partner 💌</a>
+    <a href="/whoiam" class="partner-btn rank">Rank Your Potential Partners 💌</a>
   <div class="container">
+    <!-- Partner Info Button -->
+
     <h1>✨ Welcome, Gorgeous ✨</h1>
     <div class="subtitle">
       Choose your path. Choose your fantasy.<br>
@@ -95,12 +146,10 @@
     </div>
 
     <div class="choices">
-      <!-- Link this to the girls selection page -->
       <a href="gals" class="choice">
         💖 I’m Here to Make the Glam Star 💖
       </a>
 
-      <!-- Link this to the  volunteer signup page -->
       <a href="gays" class="choice guys">
         👠 Yassify Me, I’m Volunteering 👠
       </a>

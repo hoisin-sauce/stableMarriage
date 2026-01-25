@@ -9,6 +9,9 @@ class Person:
         # lower index is better
         self.preferences = preferences
 
+    def __repr__(self):
+        return f"{self.name} : {self.preferences}"
+
 
 class Femboy(Person):
     femboys = list()
@@ -101,6 +104,8 @@ def generate_pairings(gals: list[GlamGal], gays: list[Femboy]):
 def match_preference_names_with_objects_snake_case_demo(femboys: list[Femboy], glams: list[GlamGal]):
     # this will be an o of n squared (or quad whatever if you really think about it
     # ) algorithm to replace three miliseconds of laziness
+    print(femboys)
+    print(glams)
     for femboy in femboys:
         for glam in glams:
             femboy.preferences[femboy.preferences.index(glam.name)] = glam

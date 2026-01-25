@@ -38,9 +38,15 @@ try:
 except sqlite3.OperationalError:
     run_file_on_db("databaseinit.sql")
 
+@app.route('/reset')
+def reset():
+    run_file_on_db("databaseinit.sql")
+    return "successfully reset"
+
 @app.route("/")
+# noinspection SpellCheckingInspection
 def homepage():
-    '''Heterosexuality is a sin - ReviGAYcions 9:11'''
+    """Heterosexuality is a sin - ReviGAYcions 9:11"""
     return render_template('twink or twin.html')
 
 @app.route("/gays")
@@ -175,25 +181,86 @@ def get_pairings():
         # row id is femboy[2] -- because i said so bitch
         # get the rankings for this femboy
         rankings = sorted(
-            run_single_on_db("getRankFromboy.sql", (femboy[2],)),
-            key=lambda x: x[2])
+            run_single_on_db("getRankFromboy.sql", queen=femboy[2]),
+            key=lambda x: x[0])
 
-        FEMBOY_OOOOH_YEAH = tinder_for_tgirls.Femboy(femboy[0])
-        FEMBOY_OOOOH_YEAH.set_preferences(rankings)
-        homosexuals.append(FEMBOY_OOOOH_YEAH)
+        FEMBOY_OOOOH_YEAH = tinder_for_tgirls.GlamGal(femboy[2])
+        FEMBOY_OOOOH_YEAH.set_preferences(sanitise_preferences(rankings))
+        possibly_not_gay.append(FEMBOY_OOOOH_YEAH)
 
     for divaaaaaa in run_single_on_db("getGals.sql"):
         rankings = sorted(
-            run_single_on_db("getRankTo(y)boy.sql", (divaaaaaa[2],)),
-            key=lambda x: x[2]
+            run_single_on_db("getRankTo(y)boy.sql", diva=divaaaaaa[2]),
+            key=lambda x: x[0]
         )
 
-        NOT_A_FEMBOY = tinder_for_tgirls.GlamGal(divaaaaaa[0])
-        NOT_A_FEMBOY.set_preferences(rankings)
-        possibly_not_gay.append(NOT_A_FEMBOY)
+        NOT_A_FEMBOY = tinder_for_tgirls.Femboy(divaaaaaa[2])
+        NOT_A_FEMBOY.set_preferences(sanitise_preferences(rankings))
+        homosexuals.append(NOT_A_FEMBOY)
 
     tinder_for_tgirls.match_preference_names_with_objects_snake_case_demo(homosexuals, possibly_not_gay)
 
     namerionos = tinder_for_tgirls.generate_pairings(possibly_not_gay, homosexuals)
 
     return namerionos
+
+@app.route("/setpairs")
+def set_pairings():
+    pairings = get_pairings()
+    for pair in pairings:
+        run_single_on_db("proposals.sql", diva=pair[0], queen=pair[1])
+    return "all righty then motherfucker we are good to go"
+
+@app.route("/twin/where/have/you/been")
+# noinspection SpellCheckingInspection
+def twinnamon_roll():
+    things = "✨💅💎👑👠💖💕🌟💄💋🥂🍾💃🕺👗👔"
+    official_pairs_diva = run_single_on_db("iMarriage.sql")
+    pairs_string = [f"{random.choice(things)} {pair[0]} + {pair[1]} {random.choice(things)}"
+                    for pair in official_pairs_diva]
+
+    return render_template("two_body_problem.html", pairs=pairs_string)
+
+def sanitise_preferences(pairs):
+    return list( i for _, i in pairs)
+
+@app.route("/partner-info", methods=["GET", "POST"])
+def partner_info():
+    if request.method == "GET":
+        things = "✨💅💎👑👠💖💕🌟💄💋🥂🍾💃🕺👗👔"
+        names = [gal[0] for gal in run_single_on_db("getGals.sql")] + \
+                [gay[0] for gay in run_single_on_db("getGays.sql")]
+
+        names_but_they_slay_harder = \
+            (homiesexual + random.choice(things) for homiesexual in names)
+
+        quarterzip = zip(names, names_but_they_slay_harder)
+        return render_template("where_is_my_husband.html", names=quarterzip)
+    elif request.method == "POST":
+        gender = "gals" if request.form["name"] in [gal[0] for gal in
+                                                    run_single_on_db(
+                                                        "getGals.sql")] else "gays"
+        return redirect(f"/{gender}/{request.form['name']}/partner")
+
+    return "go fuck yourself"
+
+@app.route("/<gender>/<name>/partner")
+def hubby(gender, name):
+    if gender == "gays":
+        # woman
+        partner_shii = run_single_on_db("getGal.sql", name=name)[0]
+
+        return render_template("slayyyyyy.html", name=partner_shii[0],
+                               alias=partner_shii[1], style=partner_shii[2],
+                               notes=partner_shii[3])
+    elif gender == "gals":
+        # man :vomit:
+        husband = run_single_on_db("adopt_a_homosexual.sql", name=name)[0]
+        limits = husband[3].split("\n")
+        if len(limits) == 1 and limits[0] == "":
+            limits = []
+        photoconsent = husband[4] == 1
+
+        return render_template("MMMMMEEEEENNNNNN.html", name=husband[0], alias=husband[1],
+                               style=husband[2], limits=limits, photoconsent=photoconsent)
+

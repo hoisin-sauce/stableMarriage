@@ -1,11 +1,11 @@
 SELECT
     rank,
-    name
+    divaID
 FROM
     Rank
 INNER JOIN Divas
     ON Divas.id = Rank.divaID
 WHERE
-    queenID = ?
+    queenID = :queen
 AND
     fromDiva = 0
